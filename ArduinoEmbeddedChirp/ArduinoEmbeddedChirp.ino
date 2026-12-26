@@ -1,10 +1,10 @@
-
 #include <SoftwareSerial.h>
 #include <DFRobotDFPlayerMini.h>
 
 // Variablen
 int SensorValue;
 int sensor = 2;
+int busyPin = 3; // BUSY-Pin des DFPlayers
 // Anzahl der MP3-Dateien
 int numberOfTracks = 5;
 
@@ -22,6 +22,8 @@ void setup()
 {
   // Bewegungssensor konfigurieren
   pinMode(sensor, INPUT);
+  // Busy Pin konfigurieren
+  pinMode(busyPin, INPUT);
 
   // Serielle Kommunikation starten - Meldungen in Arduino IDE
   // 9600 ist Baudrate
@@ -57,8 +59,8 @@ void loop()
   // Sensorwert im seriellen Monitor anzeigen
   Serial.println(SensorValue);
 
-  // Neue Bewegung erkannt
-  if (SensorValue == HIGH && previousSensorValue == LOW)
+  // Neue Bewegung erkannt und BusyPin == HIGH (spielt gerade nichts ab)
+  if (SensorValue == HIGH && previousSensorValue == LOW && digitalRead(busyPin) == HIGH)
   {
     if (playerReady)
     {
