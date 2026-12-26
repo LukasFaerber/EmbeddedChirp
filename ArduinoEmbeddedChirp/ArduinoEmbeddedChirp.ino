@@ -3,8 +3,9 @@
 
 // Variablen
 int SensorValue;
-int sensor = 2;
-int busyPin = 3; // BUSY-Pin des DFPlayers
+int sensor1 = 2;
+int sensor2 = 3;
+int busyPin = 4; // BUSY-Pin des DFPlayers
 // Anzahl der MP3-Dateien
 int numberOfTracks = 5;
 
@@ -21,7 +22,8 @@ int previousSensorValue = LOW;
 void setup()
 {
   // Bewegungssensor konfigurieren
-  pinMode(sensor, INPUT);
+  pinMode(sensor1, INPUT);
+  pinMode(sensor2, INPUT);
   // Busy Pin konfigurieren
   pinMode(busyPin, INPUT);
 
@@ -53,8 +55,8 @@ void setup()
 
 void loop()
 {
-  // Bewegungsmelder auslesen
-  SensorValue = digitalRead(sensor);
+  // Beide Bewegungsmelder auslesen
+  SensorValue = digitalRead(sensor1) || digitalRead(sensor2);
 
   // Sensorwert im seriellen Monitor anzeigen
   Serial.println(SensorValue);
